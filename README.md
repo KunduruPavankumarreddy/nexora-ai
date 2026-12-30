@@ -2,6 +2,10 @@
 
 **Runnable AI-assisted portfolio project · Synthetic data · Not production-ready**
 
+[**Try the interactive demo**](https://kundurupavankumarreddy.github.io/nexora-ai/) · [Run the real app locally](#run-on-windows) · [See verification results](#evidence-and-limitations)
+
+The hosted demo is a browser-only simulation with predefined responses. It does not run an LLM or connect to an employee database.
+
 Employees ask about leave, submit travel receipts and need policy answers. These requests look similar in chat but require different evidence. Nexora routes personal questions to SQL, private document questions to checked passages and business actions to an explicit confirmation step. The model does not grant permissions or commit transactions.
 
 [Architecture diagrams](docs/portfolio/ARCHITECTURE.md) · [API](docs/business-workflows/README.md) · [Design decisions](docs/DESIGN_DECISIONS.md) · [Threat model](docs/threat-model.md) · [Dependency notices](THIRD_PARTY.md)

@@ -1,7 +1,7 @@
-# Offline showcase and future GitHub Pages hosting
+# Interactive demo on GitHub Pages
 
-Open [showcase/index.html](../showcase/index.html) directly from the checkout in a browser. No server is required. Do not serve the entire source checkout over HTTP: it may contain ignored secrets.
+[Open the hosted simulation](https://kundurupavankumarreddy.github.io/nexora-ai/) or open [the local walkthrough](../showcase/index.html) directly from a checkout. The [runnable source](https://github.com/KunduruPavankumarreddy/nexora-ai) is separate from the hosted demo.
 
-This folder contains only HTML, CSS and JavaScript. There is no install, API client, network fetch, model or database. All scenarios and responses are scripted. Reset or reload discards in-memory changes. Local checkout links open the README and diagrams. On the intended GitHub Pages hostname, links target the approved GitHub source repository on main. Verify them after source publication; they are not yet live.
+The gh-pages branch contains only HTML, CSS and JavaScript. Each example is scripted. No credentials, uploads, database access, live inference, API calls, analytics or persistent state are required. Reset or reload discards simulated changes. In the checkout, local file links open the README and diagrams. On GitHub Pages, the two links point to the public repository and architecture documentation.
 
-For a future separately approved Pages release, publish just this directory at the root of a dedicated Pages branch with relative asset paths. Never upload the working directory, runtime credentials or customer data. Never point this demo at visitors' localhost or relax API security. No deployment workflow is included.
+The local FastAPI application is not hosted on Pages. Never publish a working directory, expose an inference endpoint or relax CORS to connect a public demo to a private backend.
