@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Nexora AI · Interactive portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 2 30 10 16 18 2 10Z M2 16 16 24 30 16 M2 22 16 30 30 22"
+          /></svg
+        >Nexora <em>AI</em>
+      </div>
+      <nav id="nav" aria-label="Workspace"></nav>
+      <div class="identity">
+        <b>AR</b><span>Ananya Rao<small>Synthetic employee</small></span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <span
+          >Nexora Technologies
+          <span class="crumb"> / Employee workspace</span></span
+        ><button class="text" id="reset">Reset demo</button>
+      </header>
+      <main>
+        <div class="status">
+          <strong>Simulation</strong> Synthetic data · Predefined responses · No
+          live AI or backend
+        </div>
+        <div id="view"></div>
+        <footer>
+          <span>AI-assisted portfolio prototype</span>
+          <div>
+            <a id="source" href="../README.md">Source guide</a> ·
+            <a id="docs" href="../docs/portfolio/ARCHITECTURE.md"
+              >Architecture</a
+            >
+          </div>
+        </footer>
+      </main>
+    </div>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <div id="details"></div>
+      <div class="actions">
+        <button class="secondary" id="cancel">Cancel</button
+        ><button id="confirm">Confirm</button>
+      </div>
+    </dialog>
+    <div class="sr" role="status" id="announce"></div>
+    <noscript>Enable JavaScript to explore this local simulation.</noscript>
+  </body>
+</html>
