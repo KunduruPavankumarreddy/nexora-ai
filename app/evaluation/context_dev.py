@@ -1,0 +1,156 @@
+"""Development contrasts only; never used as independent review labels."""
+
+from .evidence_v1 import Case
+
+CASES = (
+    Case(
+        "format",
+        "Could you tell me how many pallets the Raven depot holds?",
+        "The Raven depot holds 48 pallets.",
+        True,
+    ),
+    Case(
+        "format",
+        "Could you tell me how many pallets the Raven depot holds?",
+        "The Raven depot processes 48 pallets.",
+        False,
+    ),
+    Case(
+        "format",
+        "According to the document, when does the Saffron counter close?",
+        "The Saffron counter closes at 16:00.",
+        True,
+    ),
+    Case(
+        "format",
+        "According to the document, when does the Saffron counter close?",
+        "The Saffron counter opens at 16:00.",
+        False,
+    ),
+    Case(
+        "format",
+        "Please let me know who manages the Harbor fund.",
+        "Treasury manages the Harbor fund.",
+        True,
+    ),
+    Case(
+        "format",
+        "Please let me know who manages the Harbor fund.",
+        "Treasury audits the Harbor fund.",
+        False,
+    ),
+    Case(
+        "format",
+        "What’s the price of the Hazel badge?",
+        "The Hazel badge costs USD 32.",
+        True,
+    ),
+    Case(
+        "format",
+        "What’s the price of the Hazel badge?",
+        "The Hazel badge expires in 32 days.",
+        False,
+    ),
+    Case(
+        "predicate",
+        "How often is the Lumen filter replaced?",
+        "The Lumen filter is replaced once a month.",
+        True,
+    ),
+    Case(
+        "predicate",
+        "How often is the Lumen filter replaced?",
+        "The Lumen filter was replaced last month.",
+        False,
+    ),
+    Case(
+        "predicate",
+        "How long is the Citrine inspection?",
+        "The Citrine inspection lasts for 30 minutes.",
+        True,
+    ),
+    Case(
+        "predicate",
+        "How long is the Citrine inspection?",
+        "The Citrine inspection is scheduled in 30 minutes.",
+        False,
+    ),
+    Case(
+        "predicate",
+        "What time does the Gale office open?",
+        "The Gale office opens at 8 AM.",
+        True,
+    ),
+    Case(
+        "predicate",
+        "What time does the Gale office open?",
+        "The Gale office opens on Fridays.",
+        False,
+    ),
+    Case(
+        "predicate",
+        "What date does the Grove festival start?",
+        "The Grove festival starts on June 6, 2029.",
+        True,
+    ),
+    Case(
+        "predicate",
+        "What date does the Grove festival start?",
+        "The Grove festival starts at noon.",
+        False,
+    ),
+    Case(
+        "conflict",
+        "When does the Lynx class meet?",
+        "The Lynx class meets on Monday.",
+        False,
+        "The Lynx class meets on Friday.",
+    ),
+    Case(
+        "conflict",
+        "What is the Peridot badge fee?",
+        "The Peridot badge fee is $90.",
+        False,
+        "The Peridot badge fee is £90.",
+    ),
+    Case(
+        "conflict",
+        "When is the Reed seminar?",
+        "The Reed seminar is at 8 AM.",
+        False,
+        "The Reed seminar is at 8 PM.",
+    ),
+    Case(
+        "conflict",
+        "Where is the Cedar exhibit?",
+        "The Cedar exhibit is in Hall A.",
+        False,
+        "The Cedar exhibit is in Hall B.",
+    ),
+    Case(
+        "context",
+        "Who manages the Linden observatory?",
+        "The Linden observatory opened in 2015. The Physics team manages it.",
+        False,
+    ),
+    Case(
+        "context",
+        "Who manages the Linden observatory?",
+        "The Physics team manages the Linden observatory.",
+        True,
+        "The Biology team manages the Willow observatory.",
+    ),
+    Case(
+        "context",
+        "What time does the Ivy cafe close?",
+        "The Ivy cafe closes at 7 PM.",
+        True,
+        "The Ivy cafe opens at 9 AM.",
+    ),
+    Case(
+        "context",
+        "What time does the Ivy cafe close?",
+        "The Ivy cafe opens at 9 AM.",
+        False,
+    ),
+)

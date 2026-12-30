@@ -1,0 +1,14 @@
+{
+  "model": "qwen3:1.7b",
+  "gate": false,
+  "summary": {
+    "total": 36,
+    "passed": 32,
+    "emitted": 16,
+    "unsupported": 0,
+    "false_refusals": 4,
+    "groundedness": 1.0,
+    "unsupported_rate": 0.0,
+    "errors": 0
+  }
+}

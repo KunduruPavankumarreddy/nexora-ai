@@ -1,0 +1,42 @@
+[project]
+name = "nexora-ai"
+version = "0.1.0"
+description = "Nexora AI - local synthetic employee copilot"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi",
+    "cryptography>=46",
+    "numpy",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy",
+    "redis",
+    "qdrant-client",
+    "langgraph",
+    "pypdf",
+    "alembic>=1.14",
+    "psycopg[binary]>=3.2",
+    "argon2-cffi>=25.1.0",
+    "python-multipart>=0.0.37",
+    "defusedxml>=0.7.1",
+    "prometheus-client>=0.27.0",
+    "opentelemetry-sdk>=1.46.2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "authlib>=1.10.0",
+    "itsdangerous>=2.2.0",
+    "langchain-core>=1.9.4",
+    "langsmith>=0.16.12",
+    "python-dotenv>=1.2.4",
+    "httpx>=0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,117 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+enterprise.db
+# Local trace data and generated evaluation reports
+.observability/
+evaluation_reports/run-*.json
+
+.rag/
+*.review.html
+review-*.json
+evaluation_reports/run-*.html
+
+# Nexora local data and secrets (all directory levels)
+**/.env
+**/.env.*
+!**/.env.example
+**/*.env
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+**/*.jks
+**/id_rsa*
+**/id_ed25519*
+**/secrets
+**/.secrets
+**/secrets.*
+**/credentials
+**/credentials.*
+**/service-account*.json
+**/private
+**/private_docs
+**/private_documents
+**/documents
+**/uploads
+**/data
+**/.rag
+**/.observability
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.dump
+**/.venv
+**/venv
+**/env
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.cache
+**/.uv-cache
+**/node_modules
+**/*.log
+**/*.review.html
+**/review-*.json
+evaluation_reports/run-*.json
+evaluation_reports/run-*.html
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Reviewer exports and private response bundles, including accidental downloads
+**/reader-[ab]*.json
+**/adjudicated*.json
+**/rag-*-reader-*.json
+**/rag-*-adjudicated*.json
+**/human-grades*.json
+**/human-grader*.html
+**/ai-assisted-review*.json
+**/frozen-review/
+**/run-*/outputs.json
+**/run-*/grades.json
+**/*.onnx
+**/*.safetensors
+**/*.gguf
+
+# Never add installation-specific artifacts or local review exports
+**/grades.json
+**/outputs.json
+**/approval.json
+**/protocol.md
+**/packet*.json
+**/*.jsonl
+**/*.har
+**/*.trace
+**/playwright-report/
+**/test-results/
+**/.coverage
+**/*.bak
+**/*.zip
+
+# Local application materials, not part of the public source
+/.portfolio-prep/

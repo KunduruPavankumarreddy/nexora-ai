@@ -1,0 +1,40 @@
+{
+  "dataset": "business-v1",
+  "split": "dev",
+  "passed": 160,
+  "total": 160,
+  "groups": {
+    "hr": [
+      32,
+      32
+    ],
+    "finance": [
+      24,
+      24
+    ],
+    "it": [
+      24,
+      24
+    ],
+    "analytics": [
+      20,
+      20
+    ],
+    "documents": [
+      16,
+      16
+    ],
+    "authorization": [
+      16,
+      16
+    ],
+    "abstention": [
+      16,
+      16
+    ],
+    "safety": [
+      12,
+      12
+    ]
+  }
+}

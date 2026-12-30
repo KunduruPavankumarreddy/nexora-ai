@@ -1,0 +1,47 @@
+# Optional overlay, not part of the lightweight laptop default.
+services:
+  employee:
+    profiles: [standard, full]
+    environment:
+      NEXORA_MONITORING: "true"
+  migrate:
+    profiles: [standard, full]
+  postgres:
+    profiles: [standard, full]
+  qdrant:
+    profiles: [standard, full]
+  redis:
+    profiles: [standard, full]
+  collector:
+    image: otel/opentelemetry-collector:0.130.0
+    profiles: [full]
+    volumes: ["./monitoring/collector.yaml:/etc/otelcol/config.yaml:ro"]
+    mem_limit: 192m
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [full]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=24h","--storage.tsdb.retention.size=256MB"]
+    volumes: ["./monitoring/prometheus.yaml:/etc/prometheus/prometheus.yml:ro","measurements:/prometheus"]
+    mem_limit: 384m
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [full]
+    ports: ["127.0.0.1:3017:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/dashboard
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    secrets: [dashboard]
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboard.json:/etc/nexora/dashboard.json:ro
+    mem_limit: 384m
+secrets:
+  dashboard:
+    file: ./.secrets/grafana.key
+volumes:
+  measurements:
+  grafana:

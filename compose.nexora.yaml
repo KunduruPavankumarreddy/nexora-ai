@@ -1,0 +1,99 @@
+name: nexora-public
+x-app: &app
+  image: nexora-public:employee
+  build:
+    context: .
+    dockerfile: Dockerfile.enterprise
+  ports: ["127.0.0.1:${NEXORA_PORT:-8017}:8017"]
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=48m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 1g
+  pids_limit: 128
+  stop_grace_period: 30s
+  secrets: [document_key]
+  environment: &common
+    NEXORA_DOCUMENT_KEY: /run/secrets/document_key
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    NEXORA_COOKIE_SECURE: "false"
+    NEXORA_DB: sqlite:////app/data/nexora.db
+services:
+  lite:
+    <<: *app
+    profiles: [lightweight]
+    volumes: ["local:/app/data"]
+  migrate:
+    image: nexora-public:employee
+    pull_policy: never
+    profiles: [standard]
+    command: ["sh","-ec","alembic upgrade head && exec python -m app.enterprise.provision"]
+    environment:
+      NEXORA_DB: postgresql+psycopg://nexora@postgres:5432/nexora
+      NEXORA_PASSWORD_FILE: /run/secrets/database
+    secrets: [database, runtime]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck: {disable: true}
+    mem_limit: 384m
+    depends_on:
+      postgres: {condition: service_healthy}
+  employee:
+    <<: *app
+    profiles: [standard]
+    environment:
+      <<: *common
+      NEXORA_DB: postgresql+psycopg://nexora_runtime@postgres:5432/nexora
+      NEXORA_QDRANT: "true"
+      NEXORA_REDIS: "true"
+      NEXORA_PASSWORD_FILE: /run/secrets/runtime
+    secrets: [runtime, document_key]
+    command: ["uvicorn","app.enterprise.api:app","--host","0.0.0.0","--port","8017","--no-access-log","--no-proxy-headers"]
+    volumes: ["traces:/app/data"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  qdrant:
+    profiles: [standard]
+    image: qdrant/qdrant@sha256:75eab8c4ba42096724fdcfde8b4de0b5713d529dde32f285a1f86fdcb2c9e50c
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__STORAGE__PERFORMANCE__MAX_SEARCH_THREADS: "2"
+    tmpfs: ["/qdrant/storage:rw,nosuid,size=192m", "/qdrant/snapshots:rw,nosuid,size=32m"]
+    mem_limit: 384m
+  redis:
+    profiles: [standard]
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    command: ["redis-server","--save","","--appendonly","no","--maxmemory","48mb","--maxmemory-policy","allkeys-lru"]
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
+  postgres:
+    profiles: [standard]
+    image: postgres:17-alpine
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: nexora
+      POSTGRES_PASSWORD_FILE: /run/secrets/database
+    secrets: [database]
+    volumes: ["ledger:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U nexora -d nexora"]
+      interval: 4s
+      timeout: 3s
+      retries: 12
+secrets:
+  document_key:
+    file: ./.secrets/documents.key
+  runtime:
+    file: ./.secrets/runtime.key
+  database:
+    file: ./.secrets/postgres.key
+volumes:
+  ledger:
+  traces:
+  local:

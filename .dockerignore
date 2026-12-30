@@ -1,0 +1,22 @@
+# Explicit build allowlist: no private local files or arbitrary project metadata.
+**
+!app/
+!app/**/*.py
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+!frontend/src/
+!frontend/src/**
+!uv.lock
+!pyproject.toml
+!alembic.ini
+!migrations/
+!migrations/**/*.py
+!migrations/script.py.mako
+!verification/
+!verification/business-v1-dev.json
+!verification/portfolio-1-1.7b-r2.json
+!verification/rag-1-reviewed-1.7b-r5.json

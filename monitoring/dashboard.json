@@ -1,0 +1,264 @@
+{
+  "title": "Nexora | Employee service",
+  "uid": "nexora-health",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "HTTP outcomes",
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(status)(rate(nexora_http_total[2m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Process memory (bytes)",
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "process_resident_memory_bytes{job=\"employee\"}"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "title": "Agent time p95 (s)",
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by(le,step)(rate(nexora_step_seconds_bucket{kind=\"agent\"}[5m])))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "title": "Retrieval operations",
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(step,result)(increase(nexora_step_seconds_count{kind=\"rag\"}[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 8
+      }
+    },
+    {
+      "title": "Access denials",
+      "id": 5,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(status)(increase(nexora_http_total{status=~\"401|403|429\"}[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 16
+      }
+    },
+    {
+      "title": "CPU cores",
+      "id": 6,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(process_cpu_seconds_total{job=\"employee\"}[2m])"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 16
+      }
+    },
+    {
+      "title": "Model token rate by direction",
+      "id": 7,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(step,direction)(rate(nexora_tokens_total[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 24
+      }
+    },
+    {
+      "title": "Model call p95 (s)",
+      "id": 8,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by(le,step)(rate(nexora_step_seconds_bucket{kind=\"rag_model\"}[5m])))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 24
+      }
+    },
+    {
+      "title": "Decoding tokens per second",
+      "id": 9,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(nexora_tokens_total{direction=\"output_tokens\"}[5m])) / (sum(rate(nexora_generation_seconds_total[5m])) > 0)"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 32
+      }
+    },
+    {
+      "title": "Evidence decisions",
+      "id": 10,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(outcome)(increase(nexora_review_total[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 32
+      }
+    },
+    {
+      "title": "Model retries",
+      "id": 11,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(step)(increase(nexora_model_retries_total[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 40
+      }
+    },
+    {
+      "title": "Completed agent steps",
+      "id": 12,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nexora"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(step,result)(increase(nexora_step_seconds_count{kind=\"agent\"}[5m]))"
+        }
+      ],
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 40
+      }
+    }
+  ]
+}

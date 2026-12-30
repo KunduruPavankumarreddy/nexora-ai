@@ -1,0 +1,13 @@
+{
+  "model": "qwen3:1.7b",
+  "gate": false,
+  "summary": {
+    "total": 50,
+    "successful": 48,
+    "categories": {
+      "computation": 1.0,
+      "concept": 0.92
+    },
+    "success_rate": 0.96
+  }
+}

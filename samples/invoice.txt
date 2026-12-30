@@ -1,0 +1,4 @@
+Nexora Technologies - synthetic example
+Invoice: NX-DEMO-7041
+Category: Domestic travel
+Total: INR 3120.67
